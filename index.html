@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Şeirlər & Hekayələr</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#e5e7eb;
+  font-family:Georgia,serif;
+}
+.neon{
+  color:#22d3ee;
+  text-shadow:0 0 10px #22d3ee,0 0 20px #22d3ee;
+}
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.box{
+  border:2px solid #22d3ee;
+  box-shadow:0 0 25px #22d3ee;
+  padding:30px;
+  border-radius:15px;
+  width:90%;
+  max-width:900px;
+}
+input,textarea{
+  width:100%;
+  background:black;
+  color:white;
+  border:1px solid #22d3ee;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+button{
+  background:black;
+  color:#22d3ee;
+  border:1px solid #22d3ee;
+  padding:10px 25px;
+  border-radius:25px;
+  cursor:pointer;
+}
+button:hover{
+  background:#22d3ee;
+  color:black;
+}
+.card{
+  border:1px solid #22d3ee;
+  box-shadow:0 0 15px #22d3ee;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 GİRİŞ -->
+<div id="login" class="center">
+  <div class="box">
+    <h2 class="neon">🔐 Giriş Kodu</h2>
+    <input id="code" type="password" placeholder="Kodu yaz">
+    <button onclick="login()">Daxil ol</button>
+  </div>
+</div>
+
+<!-- 📚 SAYT -->
+<div id="site" class="center hidden">
+  <div class="box">
+
+    <h1 class="neon">📜 Şeirlər</h1>
+    <input id="pTitle" placeholder="Başlıq">
+    <textarea id="pText" rows="4" placeholder="Şeir..."></textarea>
+    <button onclick="addPoem()">Əlavə et</button>
+    <div id="poems"></div>
+
+    <hr style="margin:40px 0;border-color:#22d3ee">
+
+    <h1 class="neon">📖 Hekayələr</h1>
+    <input id="sTitle" placeholder="Başlıq">
+    <textarea id="sText" rows="6" placeholder="Hekayə..."></textarea>
+    <button onclick="addStory()">Əlavə et</button>
+    <div id="stories"></div>
+
+  </div>
+</div>
+
+<script>
+/* 🔐 LOGIN */
+function login(){
+  if(code.value==="melek2007"){
+    loginDiv.style.display="none";
+    site.classList.remove("hidden");
+    draw();
+  }else alert("Yanlış kod!");
+}
+
+/* DATA */
+let poems=JSON.parse(localStorage.poems||"[]");
+let stories=JSON.parse(localStorage.stories||"[]");
+
+/* ADD */
+function addPoem(){
+  poems.unshift({t:pTitle.value,c:pText.value});
+  localStorage.poems=JSON.stringify(poems);
+  pTitle.value="";pText.value="";
+  draw();
+}
+function addStory(){
+  stories.unshift({t:sTitle.value,c:sText.value});
+  localStorage.stories=JSON.stringify(stories);
+  sTitle.value="";sText.value="";
+  draw();
+}
+
+/* DRAW */
+function draw(){
+  poemsDiv.innerHTML="";
+  poems.forEach(x=>{
+    poemsDiv.innerHTML+=`<div class="card"><h3 class="neon">${x.t}</h3><p>${x.c}</p></div>`;
+  });
+  storiesDiv.innerHTML="";
+  stories.forEach(x=>{
+    storiesDiv.innerHTML+=`<div class="card"><h3 class="neon">${x.t}</h3><p>${x.c}</p></div>`;
+  });
+}
+
+/* SHORT */
+const loginDiv=document.getElementById("login");
+const poemsDiv=document.getElementById("poems");
+const storiesDiv=document.getElementById("stories");
+</script>
+
+</body>
+</html>
